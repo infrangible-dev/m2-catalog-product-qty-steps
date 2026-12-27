@@ -1,0 +1,8 @@
+"Attribute", "Attribuutti"
+"Catalog Product Quantity Steps", "Tuotteiden määräportaat"
+"Enable", "Ota käyttöön"
+"General", "Yleiset"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Tuoteattribuutti, jossa portaat ovat pilkuilla eroteltuina. Jos sellainen on valittu, käytetään vain sen portaita, ja tuotteet ilman arvoa säilyttävät tavallisen määräkentän."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Määrät pilkuilla eroteltuina, esimerkiksi 1,5,10. Ne koskevat kaikkia tuotteita, ellei attribuuttia ole valittu."
+"Select the quantity", "Valitse määrä"
+"Steps", "Portaat"

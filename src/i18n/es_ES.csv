@@ -1,0 +1,8 @@
+"Attribute", "Atributo"
+"Catalog Product Quantity Steps", "Cantidades fijas de productos"
+"Enable", "Activar"
+"General", "General"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Atributo de producto con las cantidades, separadas por comas. Si se selecciona uno, solo se usan sus cantidades y los productos sin valor conservan el campo de cantidad normal."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Cantidades separadas por comas, por ejemplo 1,5,10. Se aplican a todos los productos, salvo que se seleccione un atributo."
+"Select the quantity", "Seleccionar la cantidad"
+"Steps", "Cantidades"

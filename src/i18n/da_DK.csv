@@ -1,0 +1,8 @@
+"Attribute", "Attribut"
+"Catalog Product Quantity Steps", "Mængdetrin for produkter"
+"Enable", "Aktivér"
+"General", "Generelt"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Produktattribut med trinene, adskilt med kommaer. Hvis en er valgt, bruges kun dens trin, og produkter uden værdi beholder det normale antalsfelt."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Mængder adskilt med kommaer, for eksempel 1,5,10. De gælder for alle produkter, medmindre der er valgt en attribut."
+"Select the quantity", "Vælg antal"
+"Steps", "Trin"

@@ -1,0 +1,8 @@
+"Attribute", "Atribut"
+"Catalog Product Quantity Steps", "Množstevní kroky produktů"
+"Enable", "Povolit"
+"General", "Obecné"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Atribut produktu s kroky oddělenými čárkami. Pokud je vybrán, použijí se jen jeho kroky a produkty bez hodnoty si ponechají běžné pole množství."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Množství oddělená čárkami, například 1,5,10. Platí pro všechny produkty, pokud není vybrán atribut."
+"Select the quantity", "Vybrat množství"
+"Steps", "Kroky"

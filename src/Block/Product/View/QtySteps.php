@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
 namespace Infrangible\CatalogProductQtySteps\Block\Product\View;
 
 use FeWeDev\Base\Json;
@@ -9,65 +15,64 @@ use Infrangible\CatalogProductQtySteps\Helper\Data;
 use Infrangible\Core\Helper\Registry;
 use Magento\Catalog\Model\Product;
 use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Element\Template\Context;
 
 /**
- * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
- * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ * Provides the quantity steps of the product on its page.
  */
 class QtySteps extends Template
 {
-    /** @var Registry */
-    protected $registryHelper;
-
-    /** @var Data */
-    protected $helper;
-
-    /** @var Json */
-    protected $json;
-
-    /** @var Product */
-    private $product;
-
+    /**
+     * @param Context $context
+     * @param Registry $registryHelper
+     * @param Data $helper
+     * @param Json $json
+     * @param array $data
+     * @phpstan-param array<string, mixed> $data
+     */
     public function __construct(
-        Template\Context $context,
-        Registry $registryHelper,
-        Data $helper,
-        Json $json,
+        Context $context,
+        protected Registry $registryHelper,
+        protected Data $helper,
+        protected Json $json,
         array $data = []
     ) {
-        parent::__construct(
-            $context,
-            $data
-        );
-
-        $this->registryHelper = $registryHelper;
-        $this->helper = $helper;
-        $this->json = $json;
+        parent::__construct($context, $data);
     }
 
-    public function getProduct(): Product
+    /**
+     * Returns the product of the page.
+     *
+     * @return Product|null
+     */
+    public function getProduct(): ?Product
     {
-        if (! $this->product) {
-            if ($this->registryHelper->registry('current_product')) {
-                $this->product = $this->registryHelper->registry('current_product');
-            } else {
-                throw new \LogicException('Product is not defined');
-            }
-        }
+        $product = $this->registryHelper->registry('current_product');
 
-        return $this->product;
+        return $product instanceof Product ? $product : null;
     }
 
+    /**
+     * Checks if the product has quantity steps.
+     *
+     * @return bool
+     */
     public function hasQtySteps(): bool
     {
-        return $this->helper->hasQtySteps($this->getProduct());
+        $product = $this->getProduct();
+
+        return $product !== null && $this->helper->hasQtySteps($product);
     }
 
+    /**
+     * Returns the quantity steps of the product as JSON.
+     *
+     * @return string
+     */
     public function getQtySteps(): string
     {
-        $qtySteps = $this->helper->getQtySteps($this->getProduct());
+        $product = $this->getProduct();
 
-        return $this->json->encode($qtySteps);
+        return $this->json->encode($product === null ? [] : $this->helper->getQtySteps($product)) ?? '[]';
     }
 }

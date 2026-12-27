@@ -1,0 +1,8 @@
+"Attribute", "Attributt"
+"Catalog Product Quantity Steps", "Mengdesteg for produkt"
+"Enable", "Aktiver"
+"General", "Generelt"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Produktattributt med stega, skilde med komma. Om eitt er valt, blir berre stega i dette brukte, og produkt utan verdi beheld det vanlege mengdefeltet."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Mengder skilde med komma, til dømes 1,5,10. Dei gjeld for alle produkt, med mindre eit attributt er valt."
+"Select the quantity", "Vel mengd"
+"Steps", "Steg"

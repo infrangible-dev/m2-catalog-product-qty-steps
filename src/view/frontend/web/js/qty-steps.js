@@ -1,101 +1,77 @@
 /**
  * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
 define([
     'jquery',
+    'Infrangible_CatalogProductQtySteps/js/qty-select',
     'domReady',
-    'priceBox',
-    'addToCart'
-], function ($, domReady) {
+    'jquery-ui-modules/widget'
+], function ($, createQtySelect, domReady) {
     'use strict';
 
-    const globalOptions = {
-        productId: 0,
-        itemId: 0,
-        steps: {},
-        formIdentifier: '#product_addtocart_form',
-        qtyIdentifier: '.box-tocart .field.qty #qty'
-    };
-
     $.widget('mage.productQtySteps', {
-        options: globalOptions,
-
-        _create: function() {
+        options: {
+            productId: 0,
+            itemId: 0,
+            steps: [],
+            formIdentifier: '#product_addtocart_form',
+            qtyIdentifier: '.box-tocart .field.qty #qty'
         },
 
-        _init: function() {
-            const self = this;
-
-            domReady(function() {
-                const form = $(self.options.formIdentifier);
-                let qty = $(self.options.qtyIdentifier, form);
-                let name = 'qty_steps';
-                let id = 'qty-steps';
-
-                if (qty.length === 0 && self.options.itemId > 0) {
-                    qty = $('#cart-' + self.options.itemId + '-qty');
-                    name = 'qty_steps_' + self.options.itemId;
-                    id = 'qty-steps-' + self.options.itemId;
-                }
-
-                const qtyValue = parseInt($(qty).val());
-
-                $(qty).hide();
-
-                const qtySelect = $('<select>', {
-                    name: name,
-                    id: id,
-                    class: 'qty-steps',
-                });
-
-                let selected = false;
-                $(self.options.steps).each(function(key, value) {
-                    const qtySelectOption = $('<option>');
-                    qtySelectOption.attr('value', value);
-                    qtySelectOption.text(value);
-
-                    if (parseInt(value) === qtyValue) {
-                        qtySelectOption.attr('selected', 'selected');
-                        selected = true;
-                    }
-
-                    qtySelect.append(qtySelectOption);
-                });
-
-                qtySelect.on('change', function() {
-                    if ($(qty).val() !== $(this).val()) {
-                        $(qty).val($(this).val());
-                        $(qty).trigger('input');
-                    }
-                });
-
-                $(qty).after(qtySelect);
-
-                if (! selected) {
-                    $(qty).val($(this).val());
-                }
-
-                $(qty).trigger('input');
-
-                qtySelect.trigger('change');
-
-                $('body').trigger('qty-steps-initialized', [qtySelect, qty]);
-                form.trigger('form-qty-steps-initialized', [qtySelect, qty]);
-
-                const priceBoxes = $('[data-role="priceBox"]');
-
-                priceBoxes.on('price-box-initialized', function() {
-                    const productId = $(this).data('product-id');
-
-                    if (productId === self.options.productId) {
-                        qtySelect.trigger('change');
-                    }
-                });
-            });
+        /**
+         * Shows the drop-down on the product page or for an item on the cart page.
+         *
+         * @private
+         */
+        _create: function () {
+            domReady(this._replaceField.bind(this));
         },
+
+        /**
+         * Replaces the quantity field with the drop-down.
+         *
+         * @private
+         */
+        _replaceField: function () {
+            const itemId = this.options.itemId,
+                productId = this.options.productId,
+                form = $(this.options.formIdentifier),
+                qty = itemId > 0 ? $('#cart-' + itemId + '-qty') : $(this.options.qtyIdentifier, form),
+                suffix = itemId > 0 ? '-' + itemId : '';
+
+            let select;
+
+            if (qty.length === 0) {
+                return;
+            }
+
+            select = createQtySelect(
+                qty,
+                this.options.steps,
+                'qty_steps' + suffix.replace('-', '_'),
+                'qty-steps' + suffix
+            );
+
+            $('body').trigger('qty-steps-initialized', [select, qty]);
+            form.trigger('form-qty-steps-initialized', [select, qty]);
+
+            if (productId > 0) {
+                // the price box shows the tier price of the quantity when the field reports it
+                qty.trigger('input');
+
+                $('[data-role="priceBox"]').on('price-box-initialized', function () {
+                    if ($(this).data('product-id') === productId) {
+                        // the price box loads its prices right after this event
+                        setTimeout(function () {
+                            qty.trigger('input');
+                        });
+                    }
+                });
+            }
+        }
     });
 
     return $.mage.productQtySteps;

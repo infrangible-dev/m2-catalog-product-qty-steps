@@ -1,0 +1,8 @@
+"Attribute", "Attribut"
+"Catalog Product Quantity Steps", "Paliers de quantité des produits"
+"Enable", "Activer"
+"General", "Général"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Attribut de produit contenant les paliers, séparés par des virgules. S'il est sélectionné, seuls ses paliers sont utilisés et les produits sans valeur gardent le champ de quantité normal."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Quantités séparées par des virgules, par exemple 1,5,10. Elles s'appliquent à tous les produits, sauf si un attribut est sélectionné."
+"Select the quantity", "Sélectionner la quantité"
+"Steps", "Paliers"

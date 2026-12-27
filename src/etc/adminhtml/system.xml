@@ -2,7 +2,7 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
@@ -19,13 +19,14 @@
                 </field>
                 <field id="steps" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Steps</label>
-                    <comment>List of steps, separated by comma.</comment>
+                    <comment>Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.</comment>
                     <depends>
                         <field id="enable">1</field>
                     </depends>
                 </field>
-                <field id="attribute" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="attribute" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Attribute</label>
+                    <comment>Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.</comment>
                     <source_model>Infrangible\Core\Model\Config\Source\Attribute\Product</source_model>
                     <depends>
                         <field id="enable">1</field>

@@ -1,0 +1,8 @@
+"Attribute", "Атрибут"
+"Catalog Product Quantity Steps", "Фіксовані кількості товарів"
+"Enable", "Увімкнути"
+"General", "Загальні"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Атрибут товару з кількостями через кому. Якщо його вибрано, використовуються лише його кількості, а товари без значення зберігають звичайне поле кількості."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Кількості через кому, наприклад 1,5,10. Вони діють для всіх товарів, якщо не вибрано атрибут."
+"Select the quantity", "Вибрати кількість"
+"Steps", "Кількості"

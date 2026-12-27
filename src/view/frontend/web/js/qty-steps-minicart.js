@@ -1,74 +1,50 @@
 /**
  * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
 define([
     'jquery',
-    'domReady!'
-], function ($) {
+    'Magento_Customer/js/customer-data',
+    'Infrangible_CatalogProductQtySteps/js/qty-select',
+    'jquery-ui-modules/widget'
+], function ($, customerData, createQtySelect) {
     'use strict';
 
-    const globalOptions = {
-        steps: {}
-    };
-
     $.widget('mage.productQtyStepsMinicart', {
-        options: globalOptions,
-
-        _create: function() {
-        },
-
-        _init: function() {
-            const self = this;
-
-            $('[data-block="minicart"]').on('contentUpdated', function() {
-                const miniCart = $(this);
-
-                $.each(self.options.steps, function(key, itemSteps) {
-                    const itemId = itemSteps.itemId;
-
-                    let qtySelect = miniCart.find('#qty-item-steps-' + itemId);
-
-                    if (qtySelect.length === 0) {
-                        const qtyNode = miniCart.find('#cart-item-' + itemId + '-qty');
-                        const qtyValue = parseInt($(qtyNode).val());
-
-                        $(qtyNode).hide();
-
-                        qtySelect = $('<select>', {
-                            name: 'qty_item_steps_' + itemId,
-                            id: 'qty-item-steps-' + itemId,
-                            class: 'qty-steps',
-                        });
-
-                        let selected = false;
-                        $(itemSteps.steps).each(function(key, value) {
-                            const qtySelectOption = $('<option>');
-                            qtySelectOption.attr('value', value);
-                            qtySelectOption.text(value);
-
-                            if (parseInt(value) === qtyValue) {
-                                qtySelectOption.attr('selected', 'selected');
-                                selected = true;
-                            }
-
-                            qtySelect.append(qtySelectOption);
-                        });
-
-                        qtySelect.on('change', function() {
-                            if ($(qtyNode).val() !== $(this).val()) {
-                                $(qtyNode).val($(this).val());
-                                $(qtyNode).trigger('change');
-                            }
-                        });
-
-                        $(qtyNode).after(qtySelect);
-                    }
-                });
+        /**
+         * Shows the drop-downs each time the content of the mini cart was updated.
+         *
+         * @private
+         */
+        _create: function () {
+            this._on({
+                contentUpdated: this._replaceFields
             });
+
+            this._replaceFields();
         },
+
+        /**
+         * Replaces the quantity fields of the items that have steps.
+         *
+         * @private
+         */
+        _replaceFields: function () {
+            const element = this.element,
+                items = customerData.get('cart')().items || [];
+
+            items.forEach(function (item) {
+                const itemId = item['item_id'],
+                    steps = item['qty_steps'] || [],
+                    qty = element.find('#cart-item-' + itemId + '-qty');
+
+                if (steps.length > 0 && qty.length > 0) {
+                    createQtySelect(qty, steps, 'qty_item_steps_' + itemId, 'qty-item-steps-' + itemId);
+                }
+            });
+        }
     });
 
     return $.mage.productQtyStepsMinicart;

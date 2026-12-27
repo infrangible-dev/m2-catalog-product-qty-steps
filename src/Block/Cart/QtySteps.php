@@ -2,80 +2,68 @@
 
 declare(strict_types=1);
 
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
 namespace Infrangible\CatalogProductQtySteps\Block\Cart;
 
 use FeWeDev\Base\Json;
 use Infrangible\CatalogProductQtySteps\Helper\Data;
-use Magento\Catalog\Model\Product;
 use Magento\Checkout\Block\Cart\AbstractCart;
-use Magento\Customer\Model\Session;
+use Magento\Checkout\Model\Session as CheckoutSession;
+use Magento\Customer\Model\Session as CustomerSession;
 use Magento\Framework\View\Element\Template\Context;
 use Magento\Quote\Model\Quote\Item;
 
 /**
- * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
- * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ * Provides the quantity steps of the items on the cart page.
  */
 class QtySteps extends AbstractCart
 {
-    /** @var Data */
-    protected $helper;
-
-    /** @var Json */
-    protected $json;
-
+    /**
+     * @param Context $context
+     * @param CustomerSession $customerSession
+     * @param CheckoutSession $checkoutSession
+     * @param Data $helper
+     * @param Json $json
+     * @param array $data
+     * @phpstan-param array<string, mixed> $data
+     */
     public function __construct(
         Context $context,
-        Session $customerSession,
-        \Magento\Checkout\Model\Session $checkoutSession,
-        Data $helper,
-        Json $json,
+        CustomerSession $customerSession,
+        CheckoutSession $checkoutSession,
+        protected Data $helper,
+        protected Json $json,
         array $data = []
     ) {
-        parent::__construct(
-            $context,
-            $customerSession,
-            $checkoutSession,
-            $data
-        );
-
-        $this->helper = $helper;
-        $this->json = $json;
+        parent::__construct($context, $customerSession, $checkoutSession, $data);
     }
 
-    public function getItemProduct(Item $item): Product
-    {
-        return $item->getProduct();
-    }
-
+    /**
+     * Checks if the product of the item has quantity steps.
+     *
+     * @param Item $item
+     *
+     * @return bool
+     */
     public function hasItemQtySteps(Item $item): bool
     {
-        return $this->helper->hasQtySteps($this->getItemProduct($item));
+        return $this->helper->hasQtySteps($item->getProduct());
     }
 
+    /**
+     * Returns the quantity steps of the item as JSON.
+     *
+     * @param Item $item
+     *
+     * @return string
+     */
     public function getItemQtySteps(Item $item): string
     {
-        $qtySteps = $this->helper->getQtySteps($this->getItemProduct($item));
-
-        return $this->json->encode($qtySteps);
-    }
-
-    public function getQuoteQtySteps(): string
-    {
-        $qtySteps = [];
-
-        /** @var Item $item */
-        foreach ($this->getItems() as $item) {
-            if ($this->hasItemQtySteps($item)) {
-                $qtySteps[ $item->getId() ] = [
-                    'itemId'    => $item->getId(),
-                    'productId' => $this->getItemProduct($item)->getId(),
-                    'steps'     => $this->helper->getQtySteps($this->getItemProduct($item))
-                ];
-            }
-        }
-
-        return $this->json->encode($qtySteps);
+        return $this->json->encode($this->helper->getQtySteps($item->getProduct())) ?? '[]';
     }
 }

@@ -1,0 +1,8 @@
+"Attribute", "Attributo"
+"Catalog Product Quantity Steps", "Scaglioni di quantità dei prodotti"
+"Enable", "Abilita"
+"General", "Generale"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Attributo del prodotto con gli scaglioni, separati da virgole. Se selezionato, si usano solo i suoi scaglioni e i prodotti senza valore mantengono il normale campo quantità."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Quantità separate da virgole, ad esempio 1,5,10. Valgono per tutti i prodotti, se non è selezionato un attributo."
+"Select the quantity", "Seleziona la quantità"
+"Steps", "Scaglioni"

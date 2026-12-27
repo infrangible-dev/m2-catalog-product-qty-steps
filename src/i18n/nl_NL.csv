@@ -1,0 +1,8 @@
+"Attribute", "Attribuut"
+"Catalog Product Quantity Steps", "Vaste aantallen van producten"
+"Enable", "Inschakelen"
+"General", "Algemeen"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Productattribuut met de aantallen, gescheiden door komma's. Als er een is geselecteerd, worden alleen die aantallen gebruikt en houden producten zonder waarde het normale aantalveld."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Aantallen gescheiden door komma's, bijvoorbeeld 1,5,10. Ze gelden voor alle producten, tenzij er een attribuut is geselecteerd."
+"Select the quantity", "Aantal selecteren"
+"Steps", "Aantallen"

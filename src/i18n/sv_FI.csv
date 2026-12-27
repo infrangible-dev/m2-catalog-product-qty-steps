@@ -1,0 +1,8 @@
+"Attribute", "Attribut"
+"Catalog Product Quantity Steps", "Kvantitetssteg för produkter"
+"Enable", "Aktivera"
+"General", "Allmänt"
+"Product attribute with the steps, separated by commas. If one is selected, only its steps are used, and products without a value keep the normal quantity field.", "Produktattribut med stegen, avgränsade med kommatecken. Om ett är valt används bara dess steg, och produkter utan värde behåller det vanliga antalsfältet."
+"Quantities separated by commas, for example 1,5,10. They apply to all products, unless an attribute is selected.", "Kvantiteter avgränsade med kommatecken, till exempel 1,5,10. De gäller för alla produkter, om inget attribut är valt."
+"Select the quantity", "Välj antal"
+"Steps", "Steg"
