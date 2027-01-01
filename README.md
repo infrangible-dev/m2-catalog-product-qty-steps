@@ -22,7 +22,8 @@ cart are left out. The smallest step is preselected on the product page.
   changes if the customer selects another one.
 - The steps are a help for customers, not a restriction: other quantities can still be added in other ways, for example
   with the API.
-- The module is made for Luma and themes that are based on it.
+- The module is made for Luma and themes that are based on it. For the Hyvä theme:
+  [Infrangible Catalog Product Qty Steps Hyvä](https://www.infrangible.dev/modules/catalog-product-qty-steps-hyva).
 - For themes and other modules, the product and cart page trigger the event `qty-steps-initialized` on `body` with the
   drop-down and the quantity field. The product page also triggers `form-qty-steps-initialized` on the form.
 
